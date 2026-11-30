@@ -1,4 +1,6 @@
-export function boolean() {
+import type { Schema } from "./schema";
+
+export function boolean(): Schema<boolean> {
   return {
     parse(input: unknown): boolean {
       if (typeof input !== "boolean") {

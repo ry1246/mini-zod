@@ -1,4 +1,6 @@
-export function number() {
+import type { Schema } from "./schema";
+
+export function number(): Schema<number> {
   return {
     parse(input: unknown): number {
       if (typeof input !== "number" || Number.isNaN(input)) {

@@ -1,4 +1,6 @@
-export function string() {
+import type { Schema } from "./schema";
+
+export function string(): Schema<string> {
   return {
     parse(input: unknown): string {
       if (typeof input !== "string") {
