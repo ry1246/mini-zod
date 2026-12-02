@@ -1,8 +1,15 @@
+import type { Infer } from "./infer";
 import type { Schema } from "./schema";
 
-export function object(shape: Record<string, Schema<unknown>>): Schema<Record<string, unknown>> {
+type Shape = Record<string, Schema<unknown>>;
+
+type InferShape<S extends Shape> = {
+  [K in keyof S]: Infer<S[K]>;
+};
+
+export function object<S extends Shape>(shape: S): Schema<InferShape<S>> {
   return {
-    parse(input: unknown): Record<string, unknown> {
+    parse(input: unknown): InferShape<S> {
       if (typeof input !== "object" || input === null || Array.isArray(input)) {
         throw new Error(`Expected object, received ${input === null ? "null" : Array.isArray(input) ? "array" : typeof input}`);
       }
@@ -11,7 +18,7 @@ export function object(shape: Record<string, Schema<unknown>>): Schema<Record<st
       for (const [key, schema] of Object.entries(shape)) {
         result[key] = schema.parse(record[key]);
       }
-      return result;
+      return result as InferShape<S>;
     },
   };
 }
