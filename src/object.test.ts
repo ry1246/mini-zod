@@ -54,3 +54,24 @@ describe("object()", () => {
     }>();
   });
 });
+
+describe("object() の optional なキー", () => {
+  const s = object({ name: string(), age: number().optional() });
+
+  it("optional なキーは省略できる", () => {
+    expect(s.parse({ name: "taro" })).toEqual({ name: "taro" });
+    expect(s.parse({ name: "taro", age: 20 })).toEqual({ name: "taro", age: 20 });
+  });
+
+  it("optional でないキーは省略できない", () => {
+    expect(() => s.parse({ age: 20 })).toThrow();
+  });
+
+  it("optional なキーは ? 付きで推論される", () => {
+    expectTypeOf<Infer<typeof s>>().toEqualTypeOf<{ name: string; age?: number }>();
+  });
+
+  it("age: number | undefined とは別の方になる", () => {
+    expectTypeOf<Infer<typeof s>>().not.toEqualTypeOf<{ name: string; age: number | undefined }>();
+  });
+});

@@ -3,9 +3,15 @@ import { createSchema, type Schema } from "./schema";
 
 type Shape = Record<string, Schema<unknown>>;
 
-type InferShape<S extends Shape> = {
-  [K in keyof S]: Infer<S[K]>;
-};
+type Flatten<T> = { [K in keyof T]: T[K] };
+
+type InferShape<S extends Shape> = Flatten<
+  {
+    [K in keyof S as undefined extends Infer<S[K]> ? never : K]: Infer<S[K]>;
+  } & {
+    [K in keyof S as undefined extends Infer<S[K]> ? K : never]?: Infer<S[K]>;
+  }
+>;
 
 export function object<S extends Shape>(shape: S): Schema<InferShape<S>> {
   return createSchema((input: unknown): InferShape<S> => {
