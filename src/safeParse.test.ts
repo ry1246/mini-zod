@@ -1,5 +1,6 @@
 import { describe, expect, expectTypeOf, it } from "vitest";
 import { string } from "./string";
+import { ParseError } from "./error";
 
 describe("safeParse()", () => {
   it("成功時は success: true と data を返す", () => {
@@ -10,7 +11,7 @@ describe("safeParse()", () => {
     const r = string().safeParse(1);
     expect(r.success).toBe(false);
     if (!r.success) {
-      expect(r.error).toBeInstanceOf(Error);
+      expect(r.error).toBeInstanceOf(ParseError);
     }
   });
 
@@ -19,7 +20,7 @@ describe("safeParse()", () => {
     if (r.success) {
       expectTypeOf(r.data).toEqualTypeOf<string>();
     } else {
-      expectTypeOf(r.error).toEqualTypeOf<Error>();
+      expectTypeOf(r.error).toEqualTypeOf<ParseError>();
       // @ts-expect-error 失敗時に data はない
       r.data;
     }

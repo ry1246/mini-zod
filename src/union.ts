@@ -1,5 +1,6 @@
 import { createSchema, type Schema } from "./schema";
 import type { Infer } from "./infer";
+import { ParseError } from "./error";
 
 export function union<
   const T extends readonly [Schema<unknown>, ...Schema<unknown>[]],
@@ -12,6 +13,8 @@ export function union<
         // 次の候補を探す
       }
     }
-    throw new Error(`Expected one of ${options.length} union options, received ${typeof input}`);
+    throw new ParseError(
+      `Expected one of ${options.length} union options, received ${typeof input}`,
+    );
   });
 }

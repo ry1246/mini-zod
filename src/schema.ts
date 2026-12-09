@@ -1,6 +1,8 @@
+import { ParseError } from "./error";
+
 export type SafeParseResult<T> =
   | { success: true; data: T }
-  | { success: false; error: Error };
+  | { success: false; error: ParseError };
 
 export interface Schema<T> {
   parse(input: unknown): T;
@@ -17,7 +19,7 @@ export function createSchema<T>(parse: (input: unknown) => T): Schema<T> {
       } catch (e) {
         return {
           success: false,
-          error: e instanceof Error ? e : new Error(String(e)),
+          error: e instanceof ParseError ? e : new ParseError(String(e)),
         };
       }
     },
