@@ -1,11 +1,21 @@
 import { createSchema, type Schema } from "./schema";
-import { ParseError, withPath } from "./error";
+import { ParseError, issuesAt, type Issue } from "./error";
 
 export function array<T>(element: Schema<T>): Schema<T[]> {
   return createSchema((input: unknown): T[] => {
     if (!Array.isArray(input)) {
-      throw new ParseError(`Expected array, received ${typeof input}`);
+      throw ParseError.of(`Expected array, received ${typeof input}`);
     }
-    return input.map((item, i) => withPath(i, () => element.parse(item)));
+    const result: T[] = [];
+    const issues: Issue[] = [];
+    input.forEach((item, i) => {
+      try {
+        result.push(element.parse(item));
+      } catch (e) {
+        issues.push(...issuesAt(i, e));
+      }
+    });
+    if (issues.length > 0) throw new ParseError(issues);
+    return result;
   });
 }

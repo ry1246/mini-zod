@@ -13,7 +13,7 @@ export function union<
         // 次の候補を探す
       }
     }
-    throw new ParseError(
+    throw ParseError.of(
       `Expected one of ${options.length} union options, received ${typeof input}`,
     );
   });

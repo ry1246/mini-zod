@@ -6,7 +6,7 @@ export function literal<T extends string | number | boolean>(
 ): Schema<T> {
   return createSchema((input: unknown): T => {
     if (input !== value) {
-      throw new ParseError(
+      throw ParseError.of(
         `Expected ${JSON.stringify(value)}, received ${typeof input}`,
       );
     }

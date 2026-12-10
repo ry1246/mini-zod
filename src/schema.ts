@@ -19,7 +19,7 @@ export function createSchema<T>(parse: (input: unknown) => T): Schema<T> {
       } catch (e) {
         return {
           success: false,
-          error: e instanceof ParseError ? e : new ParseError(String(e)),
+          error: e instanceof ParseError ? e : ParseError.of(String(e)),
         };
       }
     },
