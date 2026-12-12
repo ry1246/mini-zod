@@ -4,6 +4,7 @@ import { string } from "./string";
 import { number } from "./number";
 import { literal } from "./literal";
 import { object } from "./object";
+import { ParseError, type Issue } from "./error";
 import type { Infer } from "./infer";
 
 describe("union()", () => {
@@ -46,6 +47,46 @@ describe("union()", () => {
   it("object の中でも使える", () => {
     const User = object({ id: union([string(), number()]) });
     expectTypeOf<Infer<typeof User>>().toEqualTypeOf<{ id: string | number }>();
+  });
+
+  it("全部失敗したら、候補ごとの失敗理由を持つ", () => {
+    const s = union([object({ name: string() }), object({ id: number() })]);
+
+    let error: unknown;
+    try {
+      s.parse({});
+    } catch (e) {
+      error = e;
+    }
+
+    expect(error).toBeInstanceOf(ParseError);
+    const [issue] = (error as ParseError).issues;
+    expect(issue?.code).toBe("invalid_union");
+    if (issue?.code !== "invalid_union") return;
+
+    expect(issue.unionIssues).toHaveLength(2);
+    expect(issue.unionIssues[0]?.[0]?.path).toEqual(["name"]);
+    expect(issue.unionIssues[1]?.[0]?.path).toEqual(["id"]);
+  });
+
+  it("候補の中の path は union からの相対のまま", () => {
+    const User = object({ role: union([literal("admin"), literal("user")]) });
+    const result = User.safeParse({ role: "guest" });
+
+    expect(result.success).toBe(false);
+    if (result.success) return;
+
+    const [issue] = result.error.issues;
+    expect(issue?.path).toEqual(["role"]);
+    if (issue?.code !== "invalid_union") return;
+    expect(issue.unionIssues[0]?.[0]?.path).toEqual([]);
+  });
+
+  it("Issue は code で絞り込むと unionIssues が使える", () => {
+    type UnionIssue = Extract<Issue, { code: "invalid_union" }>;
+    expectTypeOf<UnionIssue["unionIssues"]>().toEqualTypeOf<Issue[][]>();
+    // @ts-expect-error 絞り込む前は unionIssues にアクセスできない
+    expectTypeOf<Issue["unionIssues"]>();
   });
 
   it("空のユニオンは型エラー", () => {
