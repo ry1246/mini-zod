@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { string } from "./string";
+import { string } from "./string.js";
 
 describe("string()", () => {
   it("文字列はそのまま返す", () => {

@@ -1,6 +1,6 @@
-import type { Infer } from "./infer";
-import { createSchema, type Schema } from "./schema";
-import { ParseError, issuesAt, type Issue } from "./error";
+import type { Infer } from "./infer.js";
+import { createSchema, type Schema } from "./schema.js";
+import { ParseError, issuesAt, type Issue } from "./error.js";
 
 type Shape = Record<string, Schema<unknown>>;
 

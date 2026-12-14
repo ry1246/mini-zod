@@ -1,5 +1,5 @@
 import { describe, expect, expectTypeOf, it } from "vitest";
-import { z } from "./index";
+import { z } from "./index.js";
 
 describe("public API", () => {
   it("z.string() などが名前空間経由で使える", () => {

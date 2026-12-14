@@ -1,11 +1,11 @@
 import { describe, expect, expectTypeOf, it } from "vitest";
-import { union } from "./union";
-import { string } from "./string";
-import { number } from "./number";
-import { literal } from "./literal";
-import { object } from "./object";
-import { ParseError, type Issue } from "./error";
-import type { Infer } from "./infer";
+import { union } from "./union.js";
+import { string } from "./string.js";
+import { number } from "./number.js";
+import { literal } from "./literal.js";
+import { object } from "./object.js";
+import { ParseError, type Issue } from "./error.js";
+import type { Infer } from "./infer.js";
 
 describe("union()", () => {
   it("どれかに合えば、その値を返す", () => {

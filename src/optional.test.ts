@@ -1,7 +1,7 @@
 import { describe, expect, expectTypeOf, it } from "vitest";
-import { string } from "./string";
-import { number } from "./number";
-import type { Infer } from "./infer";
+import { string } from "./string.js";
+import { number } from "./number.js";
+import type { Infer } from "./infer.js";
 
 describe("optional()", () => {
   const s = string().optional();

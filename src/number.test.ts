@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { number } from "./number";
+import { number } from "./number.js";
 
 describe("number()", () => {
   it.each([0, -1, 3.14, Infinity])("数値（%s）はそのまま返す", (input) => {

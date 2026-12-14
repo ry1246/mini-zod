@@ -1,8 +1,8 @@
 import { describe, expect, expectTypeOf, it } from "vitest";
-import type { Infer } from "./infer";
-import { array } from "./array";
-import { number } from "./number";
-import { string } from "./string";
+import type { Infer } from "./infer.js";
+import { array } from "./array.js";
+import { number } from "./number.js";
+import { string } from "./string.js";
 
 describe("array()", () => {
   it("要素が全て合えば、そのまま返す", () => {

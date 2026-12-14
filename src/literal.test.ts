@@ -1,7 +1,7 @@
 import { describe, expect, expectTypeOf, it } from "vitest";
-import { literal } from "./literal";
-import type { Infer } from "./infer";
-import { object } from "./object";
+import { literal } from "./literal.js";
+import type { Infer } from "./infer.js";
+import { object } from "./object.js";
 
 describe("literal", () => {
   it("一致する値を通す", () => {

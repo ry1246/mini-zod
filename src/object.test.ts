@@ -1,10 +1,10 @@
 import { describe, expect, expectTypeOf, it } from "vitest";
-import { object } from "./object";
-import { number } from "./number";
-import { string } from "./string";
-import { boolean } from "./boolean";
-import { array } from "./array";
-import type { Infer } from "./infer";
+import { object } from "./object.js";
+import { number } from "./number.js";
+import { string } from "./string.js";
+import { boolean } from "./boolean.js";
+import { array } from "./array.js";
+import type { Infer } from "./infer.js";
 
 describe("object()", () => {
   const User = object({ name: string(), age: number() });

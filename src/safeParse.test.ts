@@ -1,6 +1,6 @@
 import { describe, expect, expectTypeOf, it } from "vitest";
-import { string } from "./string";
-import { ParseError } from "./error";
+import { string } from "./string.js";
+import { ParseError } from "./error.js";
 
 describe("safeParse()", () => {
   it("成功時は success: true と data を返す", () => {

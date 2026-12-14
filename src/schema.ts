@@ -1,4 +1,4 @@
-import { ParseError } from "./error";
+import { ParseError } from "./error.js";
 
 export type SafeParseResult<T> =
   | { success: true; data: T }

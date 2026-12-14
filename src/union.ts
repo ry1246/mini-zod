@@ -1,6 +1,6 @@
-import { createSchema, type Schema } from "./schema";
-import type { Infer } from "./infer";
-import { ParseError, type Issue } from "./error";
+import { createSchema, type Schema } from "./schema.js";
+import type { Infer } from "./infer.js";
+import { ParseError, type Issue } from "./error.js";
 
 export function union<
   const T extends readonly [Schema<unknown>, ...Schema<unknown>[]],

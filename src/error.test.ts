@@ -1,9 +1,9 @@
 import { describe, expect, expectTypeOf, it } from "vitest";
-import { ParseError, type Issue } from "./error";
-import { array } from "./array";
-import { number } from "./number";
-import { object } from "./object";
-import { string } from "./string";
+import { ParseError, type Issue } from "./error.js";
+import { array } from "./array.js";
+import { number } from "./number.js";
+import { object } from "./object.js";
+import { string } from "./string.js";
 
 describe("ParseError の issues", () => {
   const User = object({ users: array(object({ name: string() })) });

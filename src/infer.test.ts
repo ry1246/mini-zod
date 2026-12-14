@@ -1,8 +1,8 @@
 import { describe, expectTypeOf, it } from "vitest";
-import type { Infer } from "./infer";
-import { boolean } from "./boolean";
-import { number } from "./number";
-import { string } from "./string";
+import type { Infer } from "./infer.js";
+import { boolean } from "./boolean.js";
+import { number } from "./number.js";
+import { string } from "./string.js";
 
 describe("Infer", () => {
   it("プリミティブの出力型を取り出す", () => {

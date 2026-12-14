@@ -1,5 +1,5 @@
-import { createSchema, type Schema } from "./schema";
-import { ParseError, issuesAt, type Issue } from "./error";
+import { createSchema, type Schema } from "./schema.js";
+import { ParseError, issuesAt, type Issue } from "./error.js";
 
 export function array<T>(element: Schema<T>): Schema<T[]> {
   return createSchema((input: unknown): T[] => {
