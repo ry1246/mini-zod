@@ -4,7 +4,7 @@ import { ParseError, issuesAt, type Issue } from "./error.js";
 
 type Shape = Record<string, Schema<unknown>>;
 
-type Flatten<T> = { [K in keyof T]: T[K] };
+type Flatten<T> = { [K in keyof T]: T[K] } & {};
 
 type InferShape<S extends Shape> = Flatten<
   {
